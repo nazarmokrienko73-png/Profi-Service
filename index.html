@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profi Service — Ремонт телефонів у Чернівцях</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --blue:#111111;
+  --blue2:#1a1a1a;
+  --blue3:#2d2d2d;
+  --blue-light:#F2F2F2;
+  --blue-mid:#DDDDDD;
+  --accent:#FF6B00;
+  --accent2:#FF8F00;
+  --white:#ffffff;
+  --bg:#F7F7F7;
+  --bg2:#EFEFEF;
+  --text:#0D1B2A;
+  --text2:#3A5068;
+  --text3:#7A90A8;
+  --border:#E0E0E0;
+  --card:#ffffff;
+  --radius:12px;
+  --radius-lg:18px;
+  --font-head:'Exo 2',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* PAGE */
+.page{display:none;min-height:calc(100vh - 120px);animation:fadeIn .35s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  background:var(--blue);
+  padding:0;
+  height:44px;
+  display:flex;align-items:center;
+}
+.topbar-inner{
+  max-width:1200px;margin:0 auto;width:100%;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;color:rgba(255,255,255,0.8);
+}
+.topbar-left{display:flex;gap:20px;align-items:center}
+.topbar-right{display:flex;gap:16px;align-items:center}
+.topbar a{color:rgba(255,255,255,0.8);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .2s}
+.topbar a:hover{color:white}
+.topbar-dot{width:6px;height:6px;background:#4CAF50;border-radius:50%;display:inline-block}
+
+/* ===== MAIN NAVBAR ===== */
+nav{
+  background:var(--blue2);
+  height:60px;
+  display:flex;align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  position:sticky;top:0;z-index:100;
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;width:100%;padding:0 20px;
+  display:flex;align-items:center;gap:12px;
+}
+.nav-logo{
+  font-family:var(--font-head);font-size:22px;font-weight:800;
+  color:white;cursor:pointer;display:flex;align-items:center;gap:8px;
+  flex-shrink:0;text-decoration:none;white-space:nowrap;
+}
+.logo-box{display:none}
+.logo-name{display:none}
+.nav-logo-svg{height:38px;width:auto;display:block;filter:brightness(0) invert(1);}
+
+/* CATALOG BTN */
+.catalog-btn{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.3);
+  color:white;padding:0 16px;height:38px;border-radius:8px;
+  font-family:var(--font-head);font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.catalog-btn:hover{background:rgba(255,255,255,0.28)}
+.catalog-btn svg{width:18px;height:18px;fill:white;flex-shrink:0}
+
+/* SEARCH */
+.search-wrap{
+  flex:1;position:relative;min-width:0;
+}
+.search-wrap input{
+  width:100%;height:38px;
+  border:none;border-radius:8px;
+  padding:0 46px 0 16px;
+  font-family:var(--font-body);font-size:14px;
+  color:var(--text);background:white;
+  outline:none;
+}
+.search-wrap input::placeholder{color:#aaa}
+.search-btn{
+  position:absolute;right:0;top:0;bottom:0;width:44px;
+  background:var(--accent);border:none;border-radius:0 8px 8px 0;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.search-btn:hover{background:var(--accent2)}
+.search-btn svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* AUTH */
+.auth-btn{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.3);
+  color:white;padding:0 14px;height:38px;border-radius:8px;
+  font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;
+  white-space:nowrap;flex-shrink:0;text-decoration:none;
+}
+.auth-btn:hover{background:rgba(255,255,255,0.28)}
+.auth-btn svg{width:18px;height:18px;fill:white;flex-shrink:0}
+
+/* BOTTOM NAV */
+.subnav{
+  background:white;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+.subnav-inner{
+  max-width:1200px;margin:0 auto;padding:0 20px;
+  display:flex;gap:0;
+}
+.subnav a{
+  display:block;padding:10px 16px;
+  font-size:13px;font-weight:600;color:var(--text2);
+  cursor:pointer;text-decoration:none;border-bottom:2px solid transparent;
+  transition:all .2s;white-space:nowrap;
+}
+.subnav a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.subnav a.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* MOBILE */
+.hamburger{display:none;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:8px;padding:8px;cursor:pointer;flex-shrink:0}
+.hamburger span{display:block;width:20px;height:2px;background:white;border-radius:2px;margin:4px 0;transition:.3s}
+.mobile-nav{display:none;position:sticky;top:60px;z-index:99;background:var(--blue2);border-top:1px solid rgba(255,255,255,0.15);padding:12px 20px 16px;flex-direction:column;gap:2px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{padding:10px 14px;border-radius:8px;color:rgba(255,255,255,.85);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none}
+.mobile-nav a:hover{background:rgba(255,255,255,.12);color:white}
+
+/* BREADCRUMB */
+.breadcrumb{
+  max-width:1200px;margin:0 auto;padding:10px 20px;
+  font-size:12px;color:var(--text3);display:flex;gap:6px;align-items:center;
+}
+.breadcrumb span{color:var(--text2);}
+.breadcrumb .sep{color:var(--border)}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue3) 100%);
+  padding:60px 20px 70px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:400px;height:400px;
+  background:rgba(255,255,255,0.06);border-radius:50%;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-100px;left:-50px;
+  width:300px;height:300px;
+  background:rgba(255,255,255,0.04);border-radius:50%;
+}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);
+  border-radius:50px;padding:5px 14px;
+  font-size:12px;font-weight:700;color:white;letter-spacing:.5px;
+  text-transform:uppercase;margin-bottom:20px;
+}
+.bdot{width:7px;height:7px;background:#4CAF50;border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-family:var(--font-head);
+  font-size:clamp(32px,4.5vw,52px);
+  font-weight:800;line-height:1.1;
+  color:white;margin-bottom:16px;letter-spacing:-.5px;
+}
+.hero h1 em{font-style:normal;color:#FFD54F}
+.hero p{font-size:16px;color:rgba(255,255,255,.85);margin-bottom:28px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-accent{
+  padding:13px 28px;background:var(--accent);color:white;
+  border:none;border-radius:9px;
+  font-family:var(--font-head);font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;
+}
+.btn-accent:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,107,0,.35)}
+.btn-white{
+  padding:13px 28px;background:white;color:var(--blue);
+  border:none;border-radius:9px;
+  font-family:var(--font-head);font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;
+}
+.btn-white:hover{background:var(--blue-light);transform:translateY(-2px)}
+
+/* HERO CARD */
+.hero-card{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:var(--radius-lg);
+  padding:28px;backdrop-filter:blur(10px);
+}
+.hero-card-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:white;margin-bottom:16px}
+.hero-stat-row{display:flex;flex-direction:column;gap:10px}
+.hero-stat{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.12);border-radius:9px}
+.hstat-num{font-family:var(--font-head);font-size:24px;font-weight:800;color:#FFD54F;min-width:72px}
+.hstat-text{font-size:13px;color:rgba(255,255,255,.85);line-height:1.4}
+
+/* TRUST STRIP */
+.trust-strip{background:white;border-bottom:1px solid var(--border);padding:14px 20px}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;gap:32px;align-items:center;justify-content:center;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text2)}
+.trust-icon{width:28px;height:28px;background:var(--blue-light);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.trust-icon svg{width:15px;height:15px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round}
+
+/* SECTION */
+.section{padding:56px 20px;max-width:1200px;margin:0 auto}
+.section-head{margin-bottom:36px}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);background:var(--blue-light);padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:10px}
+.section-title{font-family:var(--font-head);font-size:clamp(24px,3.5vw,36px);font-weight:800;color:var(--text);line-height:1.1;letter-spacing:-.5px;margin-bottom:10px}
+.section-sub{font-size:15px;color:var(--text2);max-width:540px}
+
+/* SERVICES GRID */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.svc-card{
+  background:white;border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:24px;transition:all .25s;cursor:pointer;position:relative;overflow:hidden;
+}
+.svc-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--blue2);transform:scaleX(0);transform-origin:left;transition:.3s;
+}
+.svc-card:hover{box-shadow:var(--shadow-lg);border-color:var(--blue-mid);transform:translateY(-3px)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-icon{
+  width:50px;height:50px;background:var(--blue-light);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+}
+.svc-icon svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round}
+.svc-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px}
+.svc-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px}
+.svc-price{font-size:14px;font-weight:700;color:var(--blue);background:var(--blue-light);display:inline-block;padding:4px 12px;border-radius:6px}
+.svc-time{font-size:12px;color:var(--text3);margin-top:6px;display:flex;align-items:center;gap:4px}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.why-card{
+  background:white;border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;position:relative;overflow:hidden;
+}
+.why-card::before{
+  content:attr(data-n);
+  position:absolute;top:-10px;right:16px;
+  font-family:var(--font-head);font-size:60px;font-weight:800;
+  color:rgba(21,101,192,.06);line-height:1;
+}
+.why-icon{width:40px;height:40px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.why-icon svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round}
+.why-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px}
+.why-text{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* BRANDS */
+.brands-row{display:flex;gap:12px;flex-wrap:wrap}
+.brand-tag{
+  background:white;border:1px solid var(--border);border-radius:8px;
+  padding:8px 18px;font-size:14px;font-weight:600;color:var(--text2);
+  display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .2s;
+}
+.brand-tag:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.brand-tag.active{border-color:var(--blue);background:var(--blue);color:white}
+
+/* PRICE TABLE */
+.price-wrap{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px}
+.price-brand-head{
+  background:var(--blue2);color:white;padding:14px 22px;
+  font-family:var(--font-head);font-size:15px;font-weight:700;
+  display:flex;align-items:center;gap:10px;
+}
+.price-cols{
+  display:grid;grid-template-columns:1fr auto auto;gap:16px;
+  padding:10px 22px;border-bottom:1px solid var(--border);
+  font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;
+  background:var(--bg2);
+}
+.price-row{
+  display:grid;grid-template-columns:1fr auto auto;gap:16px;
+  padding:13px 22px;border-bottom:1px solid var(--border);
+  align-items:center;transition:background .15s;
+}
+.price-row:last-child{border-bottom:none}
+.price-row:hover{background:var(--bg)}
+.price-name{font-size:14px;color:var(--text)}
+.price-val{font-size:14px;font-weight:700;color:var(--blue);text-align:right;white-space:nowrap;min-width:110px}
+.price-time{font-size:13px;color:var(--text3);text-align:right;white-space:nowrap;min-width:80px}
+
+/* REVIEWS */
+.rating-block{
+  background:white;border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:28px;display:flex;gap:40px;align-items:center;margin-bottom:24px;flex-wrap:wrap;
+}
+.rating-big{font-family:var(--font-head);font-size:64px;font-weight:800;color:var(--blue);line-height:1}
+.stars-big{font-size:20px;color:#FFC107;letter-spacing:2px;margin-bottom:4px}
+.rating-sub{font-size:13px;color:var(--text3)}
+.rating-bars{flex:1;min-width:180px;display:flex;flex-direction:column;gap:7px}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.bar-bg{flex:1;background:var(--bg2);border-radius:4px;height:7px}
+.bar-fill{background:var(--blue);border-radius:4px;height:7px}
+.bar-n{min-width:22px;text-align:right;font-weight:600}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.review-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px}
+.rv-stars{color:#FFC107;font-size:14px;letter-spacing:1px;margin-bottom:10px}
+.rv-text{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.rv-author{display:flex;align-items:center;gap:10px}
+.rv-avatar{width:38px;height:38px;border-radius:50%;background:var(--blue-light);border:2px solid var(--blue-mid);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--blue)}
+.rv-name{font-weight:600;font-size:14px;color:var(--text)}
+.rv-date{font-size:12px;color:var(--text3)}
+
+/* CONTACTS */
+.contacts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:28px}
+.contact-card{
+  background:white;border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:24px;display:flex;align-items:flex-start;gap:14px;
+  text-decoration:none;color:inherit;transition:all .2s;cursor:pointer;
+}
+.contact-card:hover{box-shadow:var(--shadow);border-color:var(--blue-mid);transform:translateY(-2px)}
+.cc-icon{width:44px;height:44px;background:var(--blue-light);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cc-icon svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round}
+.cc-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:3px}
+.cc-value{font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px}
+.cc-sub{font-size:13px;color:var(--text2)}
+
+/* MAP BLOCK */
+.map-block{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.map-ph{background:var(--bg2);height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-bottom:1px solid var(--border)}
+.map-ph svg{width:36px;height:36px;stroke:var(--blue);fill:none;stroke-width:1.5;stroke-linecap:round}
+.map-ph p{font-size:14px;color:var(--text2);font-weight:500}
+.map-info{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.map-addr{font-size:15px;font-weight:700;color:var(--text)}
+.map-addr-sub{font-size:13px;color:var(--text2);margin-top:2px}
+
+/* SCHEDULE */
+.schedule-wrap{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.sch-row{display:flex;justify-content:space-between;padding:13px 22px;border-bottom:1px solid var(--border);font-size:14px}
+.sch-row:last-child{border-bottom:none}
+.sch-day{font-weight:500;color:var(--text)}
+.sch-time{color:var(--blue);font-weight:700}
+.sch-off{color:var(--text3)}
+
+/* ABOUT */
+.about-hero-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;
+  align-items:center;padding:60px 20px 48px;
+}
+.about-img{
+  background:var(--blue-light);border:1px solid var(--blue-mid);
+  border-radius:var(--radius-lg);height:360px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;position:relative;overflow:hidden;
+}
+.about-img::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;
+  background:rgba(21,101,192,.08);border-radius:50%;
+}
+.about-emoji{font-size:72px}
+.about-badge{background:var(--blue);color:white;padding:6px 18px;border-radius:50px;font-size:13px;font-weight:700}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.team-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;text-align:center}
+.team-av{width:72px;height:72px;border-radius:50%;background:var(--blue-light);border:2px solid var(--blue-mid);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--blue);margin:0 auto 14px}
+.team-name{font-family:var(--font-head);font-size:17px;font-weight:800;color:var(--text);margin-bottom:4px}
+.team-role{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:8px}
+.team-desc{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* CTA BANNER */
+.cta-band{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue3) 100%);
+  padding:48px 20px;text-align:center;position:relative;overflow:hidden;
+  margin:0 0 0;
+}
+.cta-band::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:200px;background:rgba(255,255,255,.06);border-radius:50%}
+.cta-band h2{font-family:var(--font-head);font-size:clamp(22px,4vw,38px);font-weight:800;color:white;margin-bottom:10px;letter-spacing:-.5px;position:relative}
+.cta-band p{color:rgba(255,255,255,.85);font-size:15px;margin-bottom:24px;position:relative}
+.cta-band .btn-accent{font-size:16px;padding:14px 36px;position:relative}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:0 20px}
+
+/* FOOTER */
+footer{background:var(--blue);padding:48px 20px 24px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+.footer-brand{max-width:300px}
+.footer-logo{font-family:var(--font-head);font-size:22px;font-weight:800;color:white;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7}
+.footer-col h4{font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col a{font-size:13px;color:rgba(255,255,255,.75);cursor:pointer;text-decoration:none;transition:color .2s}
+.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.5)}
+.socials{display:flex;gap:10px}
+.soc-btn{width:34px;height:34px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;text-decoration:none}
+.soc-btn:hover{background:rgba(255,255,255,.25)}
+.soc-btn svg{width:17px;height:17px;stroke:white;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+/* NOTICE */
+.notice{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:var(--radius);padding:16px 20px;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text2);line-height:1.6;margin-top:20px}
+.notice svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:1px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-card{display:none}
+  .about-hero-grid{grid-template-columns:1fr}
+  .about-img{height:220px}
+  .trust-inner{gap:18px}
+}
+@media(max-width:700px){
+  .nav-inner .catalog-btn,.nav-inner .auth-btn{display:none}
+  .hamburger{display:block}
+  .subnav-inner{overflow-x:auto;scrollbar-width:none}
+  .subnav-inner::-webkit-scrollbar{display:none}
+  .topbar{display:none}
+  .price-cols span:last-child,.price-row .price-time{display:none}
+  .price-cols,.price-row{grid-template-columns:1fr auto}
+  .footer-top{flex-direction:column;gap:28px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  .rating-block{flex-direction:column;gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span><span class="topbar-dot"></span> &nbsp;Відкрито · Пн–Пт 9:00–18:00</span>
+      <span>📍 ТЦ Дукат, вул. Небесної сотні 23а, Чернівці</span>
+    </div>
+    <div class="topbar-right">
+      <a href="tel:+380662083008">📞 066 208 30 08</a>
+      <a href="https://www.instagram.com/profi_service.cv/" target="_blank">📸 Instagram</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <svg class="nav-logo-svg" viewBox="0 0 420 52" xmlns="http://www.w3.org/2000/svg">
+        <!-- "Profi" -->
+        <text x="0" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">Profi</text>
+        <!-- "Serv" -->
+        <text x="112" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">Serv</text>
+        <!-- "/" нахилена риска -->
+        <text x="220" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">/</text>
+        <!-- телефон-іконка замість "i" між Serv і ce -->
+        <rect x="238" y="3" width="26" height="42" rx="5" ry="5" fill="none" stroke="white" stroke-width="2.8"/>
+        <!-- галочка всередині телефону -->
+        <polyline points="245,22 250,28 259,18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- "ce" -->
+        <text x="270" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">ce</text>
+      </svg>
+    </div>
+
+    <button class="catalog-btn" onclick="showPage('services')">
+      <svg viewBox="0 0 20 20"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>
+      КАТАЛОГ ПОСЛУГ
+    </button>
+
+    <div class="search-wrap">
+      <input type="text" placeholder="Пошук послуг (заміна батареї, дисплей...)" id="searchInput" onkeydown="handleSearch(event)">
+      <button class="search-btn" onclick="doSearch()">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+
+    <a href="tel:+380662083008" class="auth-btn">
+      <svg viewBox="0 0 20 20"><path d="M10 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm-6.5 7a6.5 6.5 0 0113 0H3.5z" fill="white"/></svg>
+      Зателефонувати
+    </a>
+
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('home');closeMobile()">🏠 Головна</a>
+  <a onclick="showPage('services');closeMobile()">🔧 Послуги та ціни</a>
+  <a onclick="showPage('about');closeMobile()">ℹ️ Про нас</a>
+  <a onclick="showPage('reviews');closeMobile()">⭐ Відгуки</a>
+  <a onclick="showPage('contacts');closeMobile()">📍 Контакти</a>
+</div>
+
+<!-- SUBNAV -->
+<div class="subnav">
+  <div class="subnav-inner">
+    <a onclick="showPage('home')" id="nav-home" class="active">Головна</a>
+    <a onclick="showPage('services')" id="nav-services">Послуги та ціни</a>
+    <a onclick="showPage('about')" id="nav-about">Про нас</a>
+    <a onclick="showPage('reviews')" id="nav-reviews">Відгуки</a>
+    <a onclick="showPage('contacts')" id="nav-contacts">Контакти</a>
+  </div>
+</div>
+
+<!-- ========================= HOME ========================= -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span class="bdot"></span> Рейтинг 5.0 ★ · 27 відгуків Google</div>
+        <h1>Ремонт телефонів<br><em>за 30–60 хвилин</em></h1>
+        <p>Сервісний центр Profi Service у Чернівцях. Понад 10 років досвіду · 10 000+ відремонтованих гаджетів · Гарантія до 365 днів</p>
+        <div class="hero-btns">
+          <a href="tel:+380662083008" class="btn-accent">📞 Зателефонувати</a>
+          <button class="btn-white" onclick="showPage('services')">Переглянути ціни</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Наші результати</div>
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <div class="hstat-num">10+</div>
+            <div class="hstat-text">Років на ринку ремонту техніки</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hstat-num">10 000</div>
+            <div class="hstat-text">Відремонтованих гаджетів</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hstat-num">5.0 ★</div>
+            <div class="hstat-text">Середній рейтинг на Google</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hstat-num">365</div>
+            <div class="hstat-text">Днів гарантія на ремонт</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        Безкоштовна діагностика
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        Ремонт при вас
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        Гарантія до 365 днів
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        Оригінальні запчастини
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        27 відгуків тільки 5★
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Що ми ремонтуємо</span>
+      <h2 class="section-title">Популярні послуги</h2>
+      <p class="section-sub">Ремонт будь-якої складності. Оцінка до початку роботи — ніяких сюрпризів</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1.5"/><line x1="9" y1="6" x2="15" y2="6"/></svg></div>
+        <div class="svc-title">Заміна батареї</div>
+        <div class="svc-desc">iPhone, Samsung, Xiaomi та інші. Відновлення ємності акумулятора — телефон тримає заряд як новий.</div>
+        <div class="svc-price">від 350 грн</div>
+        <div class="svc-time">⏱ 30–40 хв</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="9" y1="6" x2="15" y2="6"/></svg></div>
+        <div class="svc-title">Заміна дисплея</div>
+        <div class="svc-desc">Встановлення оригінального або якісного аналогу. Чіткий екран і нормальний сенсор після ремонту.</div>
+        <div class="svc-price">від 800 грн</div>
+        <div class="svc-time">⏱ 40–60 хв</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="svc-title">Захисне скло</div>
+        <div class="svc-desc">Встановлення без бульбашок та пилу — на будь-яку модель. Захист від подряпин та розбиття.</div>
+        <div class="svc-price">від 150 грн</div>
+        <div class="svc-time">⏱ 10–15 хв</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+        <div class="svc-title">Чистка динаміків</div>
+        <div class="svc-desc">Ультразвукова чистка — звук стає чітким і гучним. Помітно вже одразу після процедури.</div>
+        <div class="svc-price">від 200 грн</div>
+        <div class="svc-time">⏱ 20–30 хв</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="svc-title">Ремонт після вологи</div>
+        <div class="svc-desc">Відновлення після падіння у воду. Промивання плати, заміна пошкоджених компонентів.</div>
+        <div class="svc-price">від 500 грн</div>
+        <div class="svc-time">⏱ 1–3 год</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="svc-title">Безкоштовна діагностика</div>
+        <div class="svc-desc">Визначаємо поломку та називаємо точну ціну. Ви самі вирішуєте — робити ремонт чи ні.</div>
+        <div class="svc-price">Безкоштовно</div>
+        <div class="svc-time">⏱ 10–20 хв</div>
+      </div>
+    </div>
+    <div style="margin-top:22px;text-align:center">
+      <button class="btn-white" onclick="showPage('services')" style="color:var(--blue);border:2px solid var(--blue);border-radius:9px;font-family:var(--font-head);font-size:15px;font-weight:700;padding:12px 28px;cursor:pointer;transition:all .2s;background:white" onmouseover="this.style.background='var(--blue-light)'" onmouseout="this.style.background='white'">Усі послуги та ціни →</button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WHY -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Наші переваги</span>
+      <h2 class="section-title">Чому обирають Profi Service</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card" data-n="01">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="why-title">Швидко</div>
+        <div class="why-text">Більшість ремонтів — 30–60 хвилин при вас. Без черги, без очікування днями.</div>
+      </div>
+      <div class="why-card" data-n="02">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div class="why-title">Чесні ціни</div>
+        <div class="why-text">Оцінюємо до початку роботи. Ніяких прихованих доплат — ціна не змінюється.</div>
+      </div>
+      <div class="why-card" data-n="03">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="why-title">Гарантія 365 днів</div>
+        <div class="why-text">Надаємо гарантію на всі види робіт — до одного року на окремі послуги.</div>
+      </div>
+      <div class="why-card" data-n="04">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="why-title">10 000+ ремонтів</div>
+        <div class="why-text">Понад 10 років на ринку. Ремонтували тисячі гаджетів — знаємо всі нюанси.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <h2>Зламався телефон?</h2>
+    <p>Приходьте — зробимо безкоштовну діагностику. ТЦ Дукат, вул. Небесної сотні 23а</p>
+    <a href="tel:+380662083008" class="btn-accent" style="font-size:16px;padding:14px 36px">📞 066 208 30 08</a>
+  </div>
+</div>
+
+<!-- ========================= SERVICES ========================= -->
+<div id="page-services" class="page">
+  <section class="section" style="padding-top:36px">
+    <div class="section-head">
+      <span class="section-tag">Прайс-лист</span>
+      <h1 class="section-title">Послуги та ціни</h1>
+      <p class="section-sub">Точна вартість — після безкоштовної діагностики. Гарантія до 365 днів.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--text2);margin-bottom:10px">🍎 iPhone</h3>
+    <div class="price-wrap">
+      <div class="price-cols"><span>Послуга</span><span>Ціна</span><span>Час</span></div>
+      <div class="price-row"><span class="price-name">Заміна батареї (iPhone 11–13)</span><span class="price-val">350–500 грн</span><span class="price-time">30–40 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна батареї (iPhone 14–15 Pro)</span><span class="price-val">600–800 грн</span><span class="price-time">40–60 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна дисплея (iPhone 11–13)</span><span class="price-val">900–1 400 грн</span><span class="price-time">40–60 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна дисплея (iPhone 14–15 Pro)</span><span class="price-val">1 500–2 500 грн</span><span class="price-time">60–90 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна задньої кришки</span><span class="price-val">від 800 грн</span><span class="price-time">60–90 хв</span></div>
+      <div class="price-row"><span class="price-name">Захисне скло</span><span class="price-val">150–300 грн</span><span class="price-time">15 хв</span></div>
+      <div class="price-row"><span class="price-name">Чистка динаміків</span><span class="price-val">200 грн</span><span class="price-time">20–30 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна роз'єму зарядки</span><span class="price-val">400–600 грн</span><span class="price-time">40–60 хв</span></div>
+      <div class="price-row"><span class="price-name">Ремонт після вологи</span><span class="price-val">500–1 200 грн</span><span class="price-time">1–3 год</span></div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--text2);margin:24px 0 10px">📱 Samsung</h3>
+    <div class="price-wrap">
+      <div class="price-cols"><span>Послуга</span><span>Ціна</span><span>Час</span></div>
+      <div class="price-row"><span class="price-name">Заміна батареї (A-серія)</span><span class="price-val">300–450 грн</span><span class="price-time">30–45 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна батареї (S-серія)</span><span class="price-val">500–700 грн</span><span class="price-time">45–60 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна дисплея (A-серія)</span><span class="price-val">700–1 200 грн</span><span class="price-time">50–70 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна дисплея (S-серія)</span><span class="price-val">1 300–2 000 грн</span><span class="price-time">60–90 хв</span></div>
+      <div class="price-row"><span class="price-name">Захисне скло</span><span class="price-val">150–250 грн</span><span class="price-time">15 хв</span></div>
+      <div class="price-row"><span class="price-name">Ремонт після вологи</span><span class="price-val">500–900 грн</span><span class="price-time">1–3 год</span></div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--text2);margin:24px 0 10px">🔧 Xiaomi / Huawei / Інші</h3>
+    <div class="price-wrap">
+      <div class="price-cols"><span>Послуга</span><span>Ціна</span><span>Час</span></div>
+      <div class="price-row"><span class="price-name">Заміна батареї</span><span class="price-val">250–400 грн</span><span class="price-time">30–45 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна дисплея</span><span class="price-val">600–1 100 грн</span><span class="price-time">40–60 хв</span></div>
+      <div class="price-row"><span class="price-name">Захисне скло</span><span class="price-val">150 грн</span><span class="price-time">10–15 хв</span></div>
+      <div class="price-row"><span class="price-name">Чистка від вологи</span><span class="price-val">500–900 грн</span><span class="price-time">1–3 год</span></div>
+      <div class="price-row"><span class="price-name">Безкоштовна діагностика</span><span class="price-val" style="color:var(--text2);font-weight:600">Безкоштовно</span><span class="price-time">15–20 хв</span></div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--text2);margin:24px 0 10px">💻 MacBook / iPad / Ноутбуки</h3>
+    <div class="price-wrap">
+      <div class="price-cols"><span>Послуга</span><span>Ціна</span><span>Час</span></div>
+      <div class="price-row"><span class="price-name">Заміна батареї MacBook</span><span class="price-val">від 1 500 грн</span><span class="price-time">60–90 хв</span></div>
+      <div class="price-row"><span class="price-name">Заміна дисплея iPad</span><span class="price-val">від 1 200 грн</span><span class="price-time">60–120 хв</span></div>
+      <div class="price-row"><span class="price-name">Чистка ноутбука + термопаста</span><span class="price-val">від 600 грн</span><span class="price-time">60–90 хв</span></div>
+      <div class="price-row"><span class="price-name">Діагностика ноутбука</span><span class="price-val" style="color:var(--text2);font-weight:600">Безкоштовно</span><span class="price-time">20–30 хв</span></div>
+    </div>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Ціни орієнтовні. Точна вартість після безкоштовної діагностики. Якщо ремонт неможливий або вас не влаштовує ціна — повертаємо пристрій без оплати.
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Не знаєте, що зламалось?</h2>
+    <p>Безкоштовна діагностика — визначимо поломку та скажемо точну ціну</p>
+    <a href="tel:+380662083008" class="btn-accent">Зателефонувати</a>
+  </div>
+</div>
+
+<!-- ========================= ABOUT ========================= -->
+<div id="page-about" class="page">
+  <div class="about-hero-grid">
+    <div>
+      <span class="section-tag">Про нас</span>
+      <h1 class="section-title">Profi Service — надійний сервісний центр у Чернівцях</h1>
+      <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:14px">Ми знаходимося в ТЦ Дукат на вулиці Небесної сотні 23а. Понад <strong>10 років</strong> надаємо якісний ремонт смартфонів, планшетів, ноутбуків та MacBook.</p>
+      <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:14px">Відремонтували <strong>понад 10 000 гаджетів</strong>. В наявності тільки сервісні оригінали, що гарантують якість і скорочують терміни ремонту.</p>
+      <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px">Рейтинг <strong>5.0 ★</strong> на Google із 27 відгуками — результат нашої чесної роботи: пояснюємо що і навіщо робимо, даємо гарантію до 365 днів.</p>
+      <a href="tel:+380662083008" class="btn-accent">Записатись на ремонт</a>
+    </div>
+    <div class="about-img">
+      <div class="about-emoji">🔧</div>
+      <div style="font-size:16px;font-weight:600;color:var(--blue)">Майстерня Profi Service</div>
+      <div class="about-badge">10+ років досвіду · ТЦ Дукат</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Команда</span>
+      <h2 class="section-title">Наші майстри</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-av">ОК</div>
+        <div class="team-name">Олександр</div>
+        <div class="team-role">Головний майстер</div>
+        <div class="team-desc">Чітко пояснює що і навіщо робить. Спеціалізується на iPhone, складному ремонті плати, MacBook.</div>
+      </div>
+      <div class="team-card" style="background:var(--bg2)">
+        <div class="team-av" style="font-size:28px">🤝</div>
+        <div class="team-name">Команда</div>
+        <div class="team-role">Завжди на місці</div>
+        <div class="team-desc">Ремонтуємо при вас. Більшість ремонтів — до 60 хвилин. Без черги та непотрібного очікування.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Графік роботи</span>
+      <h2 class="section-title">Коли ми працюємо</h2>
+    </div>
+    <div style="max-width:440px">
+      <div class="schedule-wrap">
+        <div class="sch-row"><span class="sch-day">Понеділок – П'ятниця</span><span class="sch-time">09:00 – 18:00</span></div>
+        <div class="sch-row"><span class="sch-day">Субота</span><span class="sch-time">09:00 – 15:00</span></div>
+        <div class="sch-row"><span class="sch-day sch-off">Неділя</span><span class="sch-off">Вихідний</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================= REVIEWS ========================= -->
+<div id="page-reviews" class="page">
+  <section class="section" style="padding-top:36px">
+    <div class="section-head">
+      <span class="section-tag">Відгуки клієнтів</span>
+      <h1 class="section-title">Що кажуть наші клієнти</h1>
+    </div>
+
+    <div class="rating-block">
+      <div>
+        <div class="rating-big">5.0</div>
+        <div class="stars-big">★★★★★</div>
+        <div class="rating-sub">27 відгуків на Google Maps</div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row"><span>5 ★</span><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span class="bar-n">27</span></div>
+        <div class="bar-row"><span>4 ★</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="bar-n">0</span></div>
+        <div class="bar-row"><span>3 ★</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="bar-n">0</span></div>
+        <div class="bar-row"><span>2 ★</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="bar-n">0</span></div>
+        <div class="bar-row"><span>1 ★</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="bar-n">0</span></div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">Замінювала батарею в iPhone 12 й залишилася дуже задоволена. Олександр усе чітко та зрозуміло пояснив: що саме робить, навіщо та як проходитиме процес. Роботу виконали за 30–40 хвилин — приємно здивувало.</div>
+        <div class="rv-author"><div class="rv-avatar">В</div><div><div class="rv-name">Владислава</div><div class="rv-date">6 місяців тому</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">Дуже сподобався сервіс — все було на найвищому рівні. Швидко та якісно провели чистку динаміків і замінили захисне скло на iPhone 15 Pro. Обов'язково повернуся ще.</div>
+        <div class="rv-author"><div class="rv-avatar">М</div><div><div class="rv-name">Мар'яна Псарюк</div><div class="rv-date">6 місяців тому</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">Дякую за чудову роботу! Мінімум часу, максимум результату. Замінили батарею і скло — все на вищому рівні. Сервіс повністю задоволена, можу рекомендувати.</div>
+        <div class="rv-author"><div class="rv-avatar">Я</div><div><div class="rv-name">Yana</div><div class="rv-date">7 місяців тому</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">Дуже професійний підхід. Прийшла з розбитим екраном — замінили дуже швидко. Ціна адекватна, майстер пояснив усі нюанси. Рекомендую!</div>
+        <div class="rv-author"><div class="rv-avatar">О</div><div><div class="rv-name">Олена</div><div class="rv-date">5 місяців тому</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">Зупинився на цьому сервісі за порадою друга — не пожалів. Замінили акумулятор Samsung A54. Тепер телефон тримає заряд як новий.</div>
+        <div class="rv-author"><div class="rv-avatar">А</div><div><div class="rv-name">Андрій</div><div class="rv-date">4 місяці тому</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">Найкращий сервіс у місті! Чесні ціни, якісна робота, приємний персонал. Телефон залишила вранці — забрала через годину повністю справним.</div>
+        <div class="rv-author"><div class="rv-avatar">Н</div><div><div class="rv-name">Наталія</div><div class="rv-date">3 місяці тому</div></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;text-align:center">
+      <a href="https://maps.google.com" target="_blank" style="display:inline-block;border:2px solid var(--blue);color:var(--blue);padding:12px 28px;border-radius:9px;font-family:var(--font-head);font-size:15px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.background='var(--blue-light)'" onmouseout="this.style.background='transparent'">Читати всі 27 відгуків на Google →</a>
+    </div>
+  </section>
+</div>
+
+<!-- ========================= CONTACTS ========================= -->
+<div id="page-contacts" class="page">
+  <section class="section" style="padding-top:36px">
+    <div class="section-head">
+      <span class="section-tag">Контакти</span>
+      <h1 class="section-title">Як нас знайти</h1>
+      <p class="section-sub">Ми знаходимося в центрі Чернівців — зручно добиратися з будь-якого районy</p>
+    </div>
+
+    <div class="contacts-grid">
+      <a href="tel:+380662083008" class="contact-card">
+        <div class="cc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.11 12.84a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <div class="cc-label">Телефон</div>
+          <div class="cc-value">066 208 30 08</div>
+          <div class="cc-sub">Передзвонимо якщо зайнято</div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/profi_service.cv/" target="_blank" class="contact-card">
+        <div class="cc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div>
+          <div class="cc-label">Instagram</div>
+          <div class="cc-value">@profi_service.cv</div>
+          <div class="cc-sub">Пишіть у Direct</div>
+        </div>
+      </a>
+      <div class="contact-card" style="cursor:default">
+        <div class="cc-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="cc-label">Адреса</div>
+          <div class="cc-value">вул. Небесної сотні 23а</div>
+          <div class="cc-sub">ТЦ Дукат, Чернівці, 58000</div>
+        </div>
+      </div>
+      <div class="contact-card" style="cursor:default">
+        <div class="cc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="cc-label">Графік</div>
+          <div class="cc-value">Пн–Пт: 9:00–18:00</div>
+          <div class="cc-sub">Сб: 9:00–15:00 · Нд: вихідний</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-block">
+      <div class="map-ph">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p>ТЦ Дукат, вул. Небесної сотні 23а, Чернівці</p>
+        <a href="https://maps.google.com/?q=вулиця+Небесної+сотні,+23а,+Чернівці" target="_blank" class="btn-accent" style="font-size:13px;padding:9px 20px">Відкрити в Google Maps</a>
+      </div>
+      <div class="map-info">
+        <div>
+          <div class="map-addr">Бізнес-центр «ДУКАТ»</div>
+          <div class="map-addr-sub">вулиця Небесної сотні, 23а · Чернівці, 58000</div>
+        </div>
+        <a href="https://maps.google.com/?q=вулиця+Небесної+сотні,+23а,+Чернівці" target="_blank" class="btn-accent" style="font-size:13px;padding:9px 18px">🗺 Прокласти маршрут</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg style="height:28px;width:auto" viewBox="0 0 420 52" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">Profi</text>
+            <text x="112" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">Serv</text>
+            <text x="220" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">/</text>
+            <rect x="238" y="3" width="26" height="42" rx="5" ry="5" fill="none" stroke="white" stroke-width="2.8"/>
+            <polyline points="245,22 250,28 259,18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="270" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="46" fill="white">ce</text>
+          </svg>
+        </div>
+        <p class="footer-tagline">Сервісний центр ремонту смартфонів, планшетів, ноутбуків у Чернівцях. 10+ років · 10 000+ ремонтів · Гарантія до 365 днів. ТЦ Дукат, вул. Небесної сотні 23а.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навігація</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Головна</a></li>
+          <li><a onclick="showPage('services')">Послуги та ціни</a></li>
+          <li><a onclick="showPage('about')">Про нас</a></li>
+          <li><a onclick="showPage('reviews')">Відгуки</a></li>
+          <li><a onclick="showPage('contacts')">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Послуги</h4>
+        <ul>
+          <li><a onclick="showPage('services')">Заміна батареї</a></li>
+          <li><a onclick="showPage('services')">Заміна дисплея</a></li>
+          <li><a onclick="showPage('services')">Захисне скло</a></li>
+          <li><a onclick="showPage('services')">MacBook / iPad</a></li>
+          <li><a onclick="showPage('services')">Безкоштовна діагностика</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <ul>
+          <li><a href="tel:+380662083008">📞 066 208 30 08</a></li>
+          <li><a href="https://www.instagram.com/profi_service.cv/" target="_blank">📸 Instagram</a></li>
+          <li><a>📍 ТЦ Дукат, вул. Небесної сотні 23а</a></li>
+          <li><a>🕒 Пн–Пт: 9:00–18:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Profi Service · Чернівці · Всі права захищено</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/profi_service.cv/" target="_blank" class="soc-btn">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="tel:+380662083008" class="soc-btn">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.11 12.84a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.subnav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const nav=document.getElementById('nav-'+name);
+  if(nav)nav.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMobile(){
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+}
+function doSearch(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  if(!q)return;
+  showPage('services');
+}
+function handleSearch(e){
+  if(e.key==='Enter')doSearch();
+}
+document.querySelectorAll('.svc-card').forEach(c=>{
+  c.addEventListener('click',()=>showPage('services'));
+});
+</script>
+</body>
+</html>
